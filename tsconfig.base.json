@@ -1,0 +1,35 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@eko/mob-lib1": ["libs/mob-lib1/src/index.ts"],
+      "@eko/mob-lib2": ["libs/mob-lib2/src/index.ts"],
+      "@eko/shared": ["libs/shared/src/index.ts"],
+      "@eko/shared/design-tokens": ["libs/shared/design-tokens/src/index.ts"],
+      "@eko/web/design-tokens": ["libs/web/design-tokens/src/index.ts"],
+      "@eko/mobile/design-tokens": ["libs/mobile/design-tokens/src/index.ts"],
+      "@eko/ui-components": ["libs/ui-components/src/index.ts"],
+      "@eko/mob-ui-components": ["libs/mob-ui-components/src/index.ts"],
+      "@eko/llm": ["libs/llm/src/index.ts"],
+      "@eko/pedagogical": ["libs/pedagogical/src/index.ts"],
+      "@eko/types": ["libs/types/src/index.ts"],
+      "@eko/orchestrator": ["libs/ai-tutor/orchestrator/src/index.ts"],
+      "@eko/content": ["libs/ai-tutor/content/src/index.ts"],
+      "@eko/assessment": ["libs/ai-tutor/assessment/src/index.ts"],
+      "@eko/student-model": ["libs/ai-tutor/student-model/src/index.ts"],
+      "@eko/feedback": ["libs/ai-tutor/feedback/src/index.ts"]
+    }
+  }
+}

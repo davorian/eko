@@ -1,0 +1,63 @@
+{
+  "name": "mob-host",
+  "root": "apps/mob-host",
+  "sourceRoot": "apps/mob-host/src",
+  "projectType": "host",
+  "targets": {
+    "build-ios": {
+          "executor": "@nx/react-native:build-ios",
+          "options": {}
+    },
+    "bundle-ios": {
+          "executor": "@nx/react-native:bundle-ios",
+          "options": {}
+        },
+        "run-ios": {
+            "executor": "@nx/react-native:run-ios",
+           "options": {}
+        },
+    "build-android": {
+      "executor": "@nx/react-native:build-android",
+      "options": {}
+    },
+    "bundle-android": {
+      "executor": "@nx/react-native:bundle-android",
+      "options": {}
+    },
+    "run-android": {
+      "executor": "@nx/react-native:run-android",
+      "options": {}
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "apps/mob-host"
+        ]
+      }
+    },
+    "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": ["{workspaceRoot}/coverage/apps/mob-host"],
+         "options": {
+            "jestConfig": "apps/mob-host/jest.config.ts",
+             "passWithNoTests": true
+          },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "codeCoverage": true
+          }
+         }
+   },
+   "serve": {
+     "executor": "nx:run-commands",
+     "options": {
+       "command": "yarn start",
+       "cwd": "apps/mob-host"
+     }
+   }
+  },
+  "tags": ["scope:mob"]
+}

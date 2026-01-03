@@ -1,0 +1,6 @@
+{
+  "name": "@eko/web/design-tokens",
+  "version": "0.0.1",
+  "type": "commonjs",
+  "main": "./src/index.ts"
+}

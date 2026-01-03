@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * CSS Variables for theming
+ * Dark mode is the DEFAULT theme (based on :root)
+ * Light mode is an optional override (based on .light)
+ */
+
+/* DARK MODE - DEFAULT THEME */
+:root {
+  /* Core semantic colors - Dark theme */
+  --background: 222.2 84% 4.9%; /* #0F172A - Slate 900 */
+  --foreground: 210 40% 98%; /* #F8FAFC - Slate 50 */
+
+  /* Card colors */
+  --card: 217.2 32.6% 17.5%; /* #1E293B - Slate 800 */
+  --card-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Popover colors */
+  --popover: 217.2 32.6% 17.5%; /* #1E293B */
+  --popover-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Primary brand colors */
+  --primary: 217.9 91.2% 59.8%; /* #3B82F6 - Blue 500 */
+  --primary-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Secondary colors */
+  --secondary: 217.2 32.6% 17.5%; /* #1E293B */
+  --secondary-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Muted colors */
+  --muted: 215.4 16.3% 46.9%; /* #64748B - Slate 500 */
+  --muted-foreground: 215 20.2% 65.1%; /* #94A3B8 - Slate 400 */
+
+  /* Accent colors */
+  --accent: 217.2 32.6% 17.5%; /* #1E293B */
+  --accent-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Destructive colors */
+  --destructive: 0 84.2% 60.2%; /* #EF4444 - Red 500 */
+  --destructive-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Border and input */
+  --border: 217.2 32.6% 17.5%; /* #1E293B */
+  --input: 217.2 32.6% 17.5%; /* #1E293B */
+  --ring: 217.9 91.2% 59.8%; /* #3B82F6 */
+
+  /* Custom design tokens */
+  --radius: 0.25rem; /* 4px - subtle default */
+}
+
+/* LIGHT MODE - OPTIONAL OVERRIDE */
+.light:root {
+  /* Core semantic colors - Light theme */
+  --background: 0 0% 100%; /* #FFFFFF - White */
+  --foreground: 222.2 84% 4.9%; /* #0F172A - Slate 900 */
+
+  /* Card colors */
+  --card: 0 0% 100%; /* #FFFFFF */
+  --card-foreground: 222.2 84% 4.9%; /* #0F172A */
+
+  /* Popover colors */
+  --popover: 0 0% 100%; /* #FFFFFF */
+  --popover-foreground: 222.2 84% 4.9%; /* #0F172A */
+
+  /* Primary brand colors */
+  --primary: 217.9 91.2% 59.8%; /* #3B82F6 - Blue 500 */
+  --primary-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Secondary colors */
+  --secondary: 210 40% 96.1%; /* #F1F5F9 - Slate 100 */
+  --secondary-foreground: 222.2 47.4% 11.2%; /* #0F172A */
+
+  /* Muted colors */
+  --muted: 210 40% 96.1%; /* #F1F5F9 */
+  --muted-foreground: 215.4 16.3% 46.9%; /* #64748B - Slate 500 */
+
+  /* Accent colors */
+  --accent: 210 40% 96.1%; /* #F1F5F9 */
+  --accent-foreground: 222.2 47.4% 11.2%; /* #0F172A */
+
+  /* Destructive colors */
+  --destructive: 0 84.2% 60.2%; /* #EF4444 - Red 500 */
+  --destructive-foreground: 210 40% 98%; /* #F8FAFC */
+
+  /* Border and input */
+  --border: 214.3 31.8% 91.4%; /* #E2E8F0 - Slate 200 */
+  --input: 214.3 31.8% 91.4%; /* #E2E8F0 */
+  --ring: 217.9 91.2% 59.8%; /* #3B82F6 */
+}

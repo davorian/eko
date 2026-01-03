@@ -1,0 +1,12 @@
+{
+  "name": "mobile-design-tokens",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/mobile/design-tokens/src",
+  "projectType": "library",
+  "tags": ["type:mobile", "scope:design-tokens"],
+  "targets": {
+    "lint": {
+      "command": "echo 'No linting configured for design tokens'"
+    }
+  }
+}

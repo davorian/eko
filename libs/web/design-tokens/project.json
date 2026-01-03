@@ -1,0 +1,12 @@
+{
+  "name": "web-design-tokens",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/web/design-tokens/src",
+  "projectType": "library",
+  "tags": ["type:web", "scope:design-tokens"],
+  "targets": {
+    "lint": {
+      "command": "echo 'No linting configured for design tokens'"
+    }
+  }
+}

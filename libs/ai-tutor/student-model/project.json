@@ -1,0 +1,19 @@
+{
+  "name": "student-model",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ai-tutor/student-model/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/ai-tutor/student-model",
+        "main": "libs/ai-tutor/student-model/src/index.ts",
+        "tsConfig": "libs/ai-tutor/student-model/tsconfig.lib.json",
+        "assets": ["libs/ai-tutor/student-model/*.md"]
+      }
+    }
+  },
+  "tags": []
+}

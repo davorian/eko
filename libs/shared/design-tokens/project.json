@@ -1,0 +1,12 @@
+{
+  "name": "shared-design-tokens",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/design-tokens/src",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:design-tokens"],
+  "targets": {
+    "lint": {
+      "command": "echo 'No linting configured for design tokens'"
+    }
+  }
+}

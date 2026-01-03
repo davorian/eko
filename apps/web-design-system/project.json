@@ -1,0 +1,81 @@
+{
+  "name": "web-design-system",
+  "root": "apps/web-design-system",
+  "sourceRoot": "apps/web-design-system/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/apps/web-design-system",
+        "main": "apps/web-design-system/src/main.tsx",
+        "tsConfig": "apps/web-design-system/tsconfig.app.json",
+        "rspackConfig": "apps/web-design-system/rspack.config.mjs",
+        "assets": [
+          "apps/web-design-system/src/assets"
+        ]
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:dev-server",
+      "options": {
+        "buildTarget": "web-design-system:build",
+        "hmr": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "web-design-system:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "web-design-system:build:production"
+        }
+      }
+    },
+     "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "web-design-system:build",
+        "spa": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "apps/web-design-system"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}/web-design-system"],
+      "options": {
+        "jestConfig": "apps/web-design-system/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": ["scope:web"]
+}

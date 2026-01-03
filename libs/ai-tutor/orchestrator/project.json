@@ -1,0 +1,19 @@
+{
+  "name": "orchestrator",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ai-tutor/orchestrator/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/ai-tutor/orchestrator",
+        "main": "libs/ai-tutor/orchestrator/src/index.ts",
+        "tsConfig": "libs/ai-tutor/orchestrator/tsconfig.lib.json",
+        "assets": ["libs/ai-tutor/orchestrator/*.md"]
+      }
+    }
+  },
+  "tags": []
+}

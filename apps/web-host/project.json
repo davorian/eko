@@ -1,0 +1,81 @@
+{
+  "name": "web-host",
+  "root": "apps/web-host",
+  "sourceRoot": "apps/web-host/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/apps/web-host",
+        "main": "apps/web-host/src/main.tsx",
+        "tsConfig": "apps/web-host/tsconfig.app.json",
+        "rspackConfig": "apps/web-host/rspack.config.mjs",
+        "assets": [
+          "apps/web-host/src/assets"
+        ]
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:dev-server",
+      "options": {
+        "buildTarget": "web-host:build",
+        "hmr": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "web-host:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "web-host:build:production"
+        }
+      }
+    },
+     "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "web-host:build",
+        "spa": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "apps/web-host"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}/web-host"],
+      "options": {
+        "jestConfig": "apps/web-host/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": ["scope:web"]
+}

@@ -1,0 +1,81 @@
+{
+  "name": "web-auth",
+  "root": "apps/web-auth",
+  "sourceRoot": "apps/web-auth/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/apps/web-auth",
+        "main": "apps/web-auth/src/main.tsx",
+        "tsConfig": "apps/web-auth/tsconfig.app.json",
+        "rspackConfig": "apps/web-auth/rspack.config.mjs",
+        "assets": [
+          "apps/web-auth/src/assets"
+        ]
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:dev-server",
+      "options": {
+        "buildTarget": "web-auth:build",
+        "hmr": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "web-auth:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "web-auth:build:production"
+        }
+      }
+    },
+     "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "web-auth:build",
+        "spa": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "apps/web-auth"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}/web-auth"],
+      "options": {
+        "jestConfig": "apps/web-auth/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": ["scope:web"]
+}

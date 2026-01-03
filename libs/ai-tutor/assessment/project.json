@@ -1,0 +1,19 @@
+{
+  "name": "assessment",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ai-tutor/assessment/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/ai-tutor/assessment",
+        "main": "libs/ai-tutor/assessment/src/index.ts",
+        "tsConfig": "libs/ai-tutor/assessment/tsconfig.lib.json",
+        "assets": ["libs/ai-tutor/assessment/*.md"]
+      }
+    }
+  },
+  "tags": []
+}

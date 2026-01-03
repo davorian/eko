@@ -1,0 +1,172 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model - students, parents, teachers
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String
+  role          UserRole @default(STUDENT)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  sessions      Session[]
+  studentModel  StudentModel?
+  assessments   Assessment[]
+}
+
+enum UserRole {
+  STUDENT
+  PARENT
+  TEACHER
+  ADMIN
+}
+
+// Student Model - tracks learning state
+model StudentModel {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id])
+
+  // Knowledge state
+  knowledgeState    Json     // Stores skill mastery levels
+  errorPatterns     Json     // Common mistake patterns
+  learningVelocity  Float    @default(0.0)
+
+  // Metadata
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Tutoring Session
+model Session {
+  id            String        @id @default(uuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id])
+
+  topic         String
+  difficulty    String        @default("beginner")
+  status        SessionStatus @default(ACTIVE)
+
+  // Tracking
+  startedAt     DateTime      @default(now())
+  endedAt       DateTime?
+  totalTime     Int           @default(0) // seconds
+
+  // Relations
+  interactions  Interaction[]
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+enum SessionStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+// Individual interaction in a session
+model Interaction {
+  id          String   @id @default(uuid())
+  sessionId   String
+  session     Session  @relation(fields: [sessionId], references: [id])
+
+  // Content
+  userMessage String   @db.Text
+  aiResponse  String   @db.Text
+
+  // Metadata
+  messageType String   // question, hint, explanation, validation
+  isCorrect   Boolean?
+  hintLevel   Int      @default(0)
+
+  // Cost tracking
+  inputTokens  Int
+  outputTokens Int
+  cost         Float
+
+  timestamp   DateTime @default(now())
+}
+
+// Assessment - pre/post tests
+model Assessment {
+  id          String         @id @default(uuid())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id])
+
+  type        AssessmentType
+  topic       String
+  score       Float?
+  maxScore    Float
+
+  // Content
+  questions   Json           // Array of questions
+  answers     Json?          // Student answers
+
+  completedAt DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+enum AssessmentType {
+  PRE_TEST
+  POST_TEST
+  QUIZ
+  PRACTICE
+}
+
+// Content library - math problems
+model Problem {
+  id          String   @id @default(uuid())
+
+  // Content
+  title       String
+  description String   @db.Text
+  difficulty  String
+  topic       String
+  subtopic    String?
+
+  // Problem data
+  problemData Json     // The actual problem content
+  solution    Json     // Step-by-step solution
+  hints       Json     // Progressive hints
+
+  // Metadata
+  tags        String[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Cost tracking
+model CostLog {
+  id          String   @id @default(uuid())
+
+  // Usage
+  model       String
+  inputTokens Int
+  outputTokens Int
+  totalCost   Float
+
+  // Context
+  userId      String?
+  sessionId   String?
+  operation   String
+
+  timestamp   DateTime @default(now())
+}
